@@ -10,12 +10,20 @@ def check():
             buttons[combo[1]].config(bg="green")
             buttons[combo[2]].config(bg="green")
             messagebox.showinfo("tic-tac-toe",f"player {buttons[combo[0]]['text']} wins!")
-            root.quit()
+            return True
+    return False
 
 def button(index):
-    if buttons[index]["text"]=="" and not winner:
-        buttons[index]["text"]=current_player
-        check()
+    if buttons[index]["text"] == "" and not winner:
+        buttons[index]["text"] = current_player
+
+        if check():
+            return
+
+        if all(btn["text"] != "" for btn in buttons):
+            messagebox.showinfo("tic-tac-toe", "Game Draw!")
+            return
+
         toggle_player()
 def toggle_player():
     global current_player
@@ -25,9 +33,9 @@ def toggle_player():
 root=tk.Tk()
 root.title("TIC-TAC-TOE") 
 
-buttons=[tk.Button(root,text=" ",font=("normal",25),width=6,height=2,command=lambda i=i: button(i)) for i in range(9)]
-for i ,button in enumerate(buttons):
-    button.grid(row=i//3,column=i%3)
+buttons=[tk.Button(root,text="",font=("normal",25),width=6,height=2,command=lambda i=i: button(i)) for i in range(9)]
+for i ,btn in enumerate(buttons):
+    btn.grid(row=i//3,column=i%3)
 
 current_player="X"
 winner=False
